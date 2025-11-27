@@ -1,0 +1,62 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* html {
+  scroll-snap-type: y mandatory;
+} */
+
+section {
+  height: 100vh;
+  scroll-snap-align: start;
+}
+
+.scroll-watcher {
+  height: 10px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  background-color: rgb(128, 26, 22);
+  border: solid 1px rgb(53, 45, 45);
+  scale: 0 1;
+  transform-origin: left;
+
+  animation: scroll-watcher linear;
+  animation-timeline: scroll();
+}
+
+@keyframes scroll-watcher {
+  to {
+    scale: 1 1;
+  }
+}
+
+#sec1 {
+  background-color: aqua;
+}
+
+#sec2 {
+  background-color: orange;
+}
+
+#sec3 {
+  background-color: greenyellow;
+}
+
+#sec4 {
+  background-color: pink;
+}
+
+#sec5 {
+  background-color: blueviolet;
+}
