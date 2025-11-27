@@ -1,0 +1,58 @@
+* {
+  background-color: #000;
+  color: #fff;
+}
+
+.container1 {
+  display: inline-block;
+  background-color: aqua;
+}
+
+.text1 {
+  font-size: 5rem;
+  letter-spacing: 10px;
+  font-family: monospace;
+
+  border-right: solid 4px;
+  margin: 0px;
+  height: 4rem;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+
+  animation: typing 3s steps(16), cursor 0.4s step-end infinite alternate;
+}
+
+.container2 {
+  display: inline-block;
+  background-color: aqua;
+}
+
+.text2 {
+  font-size: 5rem;
+  letter-spacing: 10px;
+  font-family: monospace;
+
+  border-right: solid 4px;
+  margin: 0px;
+  height: 4rem;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+
+  animation: typing 3s, cursor 0.4s step-end infinite alternate;
+}
+
+/* Blik Cursor */
+@keyframes cursor {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* Typing Efffect */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+}

@@ -1,0 +1,139 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  background-blend-mode: multiply;
+}
+
+.wrapper {
+  position: absolute;
+  top: 20%;
+  color: #fff;
+  padding: 2rem;
+}
+
+.wrapper p {
+  width: 55vw;
+  margin: 1rem 0;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.wrapper button {
+  padding: 0.8rem 1.6rem;
+  background-color: crimson;
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.wrapper button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 20, 60, 0.4);
+}
+
+.wrapper .content {
+  font-size: 3rem;
+  font-weight: 300;
+}
+
+.wrapper .content ol {
+  --num-items: 5;
+  --typing-duration: 4s;
+  --item-height: 3.8rem;
+
+  list-style: none;
+  height: var(--item-height);
+  line-height: var(--item-height);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wrapper .content ol li {
+  animation: slide calc(var(--num-items) * var(--typing-duration) * 2)
+    steps(var(--num-items)) infinite;
+}
+
+@keyframes slide {
+  100% {
+    transform: translateY(calc(-100% * var(--num-items)));
+  }
+}
+
+.wrapper .content ol li span {
+  font-weight: 600;
+  color: transparent;
+  background: linear-gradient(90deg, cyan, magenta);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  border-right: 0.4rem solid #fff;
+  display: inline-block;
+  overflow: hidden;
+
+  animation: cursor 0.8s step-end infinite,
+    typing var(--typing-duration) steps(18) infinite alternate;
+}
+
+@keyframes cursor {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes typing {
+  0%,
+  10% {
+    width: 0%;
+  }
+  70%,
+  100% {
+    width: 101%;
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .wrapper .content {
+    font-size: 2rem;
+  }
+
+  .wrapper .content ol {
+    --item-height: 2.5rem;
+  }
+
+  .wrapper p {
+    width: 90vw;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper .content {
+    font-size: 1.5rem;
+  }
+
+  .wrapper .content ol {
+    --item-height: 2rem;
+  }
+
+  .wrapper {
+    padding: 1rem;
+  }
+
+  .wrapper .content ol li span {
+    border-right: 0.3rem solid #fff;
+  }
+}
